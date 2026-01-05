@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informe: Movimiento Circular Uniforme (MCU)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">ACA-FISICA</div>
+      <div class="nav-links">
+        <a href="#concepto">Concepto</a>
+        <a href="#simulacion">Simulación</a>
+        <a href="#formulas">Fórmulas</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Movimiento Circular Uniforme</h1>
+        <p class="subtitle">Un análisis profundo de la cinemática rotacional</p>
+        <a href="#concepto" class="cta-button">Explorar Informe</a>
+      </div>
+      <div class="hero-bg-anim"></div>
+    </header>
+
+    <main>
+      <section id="concepto" class="content-section">
+        <h2>¿Qué es el MCU?</h2>
+        <div class="card">
+          <p>
+            El <strong>Movimiento Circular Uniforme (MCU)</strong> es el que
+            describe un cuerpo que se mueve alrededor de un eje de giro con un
+            radio y una velocidad angular constantes, trazando una
+            circunferencia y con una aceleración centrípeta.
+          </p>
+          <p>
+            En este movimiento, la dirección del vector velocidad varía instante
+            a instante, pero su módulo (rapidez) se mantiene inalterable.
+          </p>
+        </div>
+      </section>
+
+      <section id="simulacion" class="content-section highlight-section">
+        <h2>Simulación Interactiva</h2>
+        <p
+          style="
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+          "
+        >
+          Observa cómo varía el movimiento al ajustar el radio y la velocidad.
+        </p>
+
+        <div class="simulation-container">
+          <canvas id="mcuCanvas" width="600" height="400"></canvas>
+          <div class="controls">
+            <div class="control-group">
+              <label for="speedRange">Velocidad Angular (ω)</label>
+              <input
+                type="range"
+                id="speedRange"
+                min="1"
+                max="10"
+                value="2"
+                step="0.1"
+              />
+              <span id="speedValue">2 rad/s</span>
+            </div>
+            <div class="control-group">
+              <label for="radiusRange">Radio (R)</label>
+              <input
+                type="range"
+                id="radiusRange"
+                min="50"
+                max="150"
+                value="100"
+              />
+              <span id="radiusValue">100 px</span>
+            </div>
+            <div class="stats">
+              <div class="stat-item">
+                <span class="stat-label">Periodo (T)</span>
+                <span class="stat-value" id="periodValue">-- s</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Frecuencia (f)</span>
+                <span class="stat-value" id="freqValue">-- Hz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="formulas" class="content-section">
+        <h2>Fórmulas Fundamentales</h2>
+        <div class="grid-formulas">
+          <div class="formula-card">
+            <h3>Periodo (T)</h3>
+            <div class="latex">T = \frac{2\pi}{\omega}</div>
+            <p>Tiempo en dar una vuelta completa.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Frecuencia (f)</h3>
+            <div class="latex">f = \frac{1}{T}</div>
+            <p>Número de vueltas por segundo.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Velocidad Lineal (v)</h3>
+            <div class="latex">v = \omega \cdot R</div>
+            <p>Relación entre velocidad angular y radio.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Aceleración Centrípeta (a_c)</h3>
+            <div class="latex">a_c = \frac{v^2}{R} = \omega^2 \cdot R</div>
+            <p>Aceleración dirigida hacia el centro.</p>
+          </div>
+        </div>
+      </section>
+
+
+        <section id="aplicaciones" class="content-section">
+            <h2>Aplicaciones en la Vida Real</h2>
+            <div class="grid-formulas">
+                <div class="formula-card application-card">
+                    <div class="icon">🛰️</div>
+                    <h3>Satélites Artificiales</h3>
+                    <p>Muchos satélites orbitan la Tierra describiendo trayectorias casi circulares a velocidad constante para mantener las telecomunicaciones.</p>
+                </div>
+                <div class="formula-card application-card">
+                    <div class="icon">🎢</div>
+                    <h3>Montañas Rusas</h3>
+                    <p>En los bucles verticales (loops), el diseño utiliza principios del movimiento circular para asegurar que el carro se mantenga en la vía.</p>
+                </div>
+                <div class="formula-card application-card">
+                    <div class="icon">💿</div>
+                    <h3>Discos Duros</h3>
+                    <p>Los platos de los discos duros giran a revoluciones constantes (ej. 7200 RPM) para permitir la lectura y escritura de datos.</p>
+                </div>
+                <div class="formula-card application-card">
+                    <div class="icon">🌀</div>
+                    <h3>Centrifugadoras</h3>
+                    <p>Utilizadas en laboratorios para separar mezclas, aprovechando la "fuerza centrífuga" (inercia) generada por la alta rotación.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section highlight-section" style="background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(56, 189, 248, 0.1));">
+            <h2>¿Sabías que...?</h2>
+            <div class="trivia-container">
+                <div class="trivia-item">
+                    <h3>💡 La Luna se cae...</h3>
+                    <p>La Luna está cayendo constantemente hacia la Tierra debido a la gravedad, pero su velocidad tangencial es tan alta que siempre "falla" en chocar, manteniéndose en órbita.</p>
+                </div>
+                <div class="trivia-item">
+                    <h3>⚡ Aceleración sin cambio de rapidez</h3>
+                    <p>Es uno de los pocos movimientos donde puedes tener una aceleración constante (en magnitud) sin que cambie nunca la rapidez del objeto, solo su dirección.</p>
+                </div>
+            </div>
+        </section>
+
+      <section class="content-section">
+        <h2>Características Principales</h2>
+        <ul class="feature-list">
+          <li>
+            <strong>Velocidad angular constante:</strong> Barre ángulos iguales
+            en tiempos iguales.
+          </li>
+          <li>
+            <strong>Velocidad tangencial constante en módulo:</strong> Pero
+            cambia continuamente de dirección.
+          </li>
+          <li>
+            <strong>Aceleración:</strong> Existe aceleración centrípeta (normal)
+            responsable del cambio de dirección, pero no aceleración tangencial
+            ni angular.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Desarrollado por Gabriel Rodriguez <a href="https://github.com/Twizter01" class="github-link">GitHub</a> &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
